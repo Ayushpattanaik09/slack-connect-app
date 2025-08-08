@@ -1,0 +1,50 @@
+SLACK CONNECT APP - CREDENTIAL SETUP REFERENCE
+==============================================
+
+📋 STEP-BY-STEP CHECKLIST:
+
+□ 1. Go to https://api.slack.com/apps
+□ 2. Click "Create New App" → "From scratch"
+□ 3. Name: "Slack Connect App", choose workspace
+□ 4. Go to "OAuth & Permissions"
+□ 5. Add Redirect URL: http://localhost:3000/api/slack/oauth/callback
+□ 6. Add Bot Scopes: chat:write, channels:read, groups:read, im:read, mpim:read
+□ 7. Go to "Basic Information" → "App Credentials"
+□ 8. Copy Client ID and Client Secret
+□ 9. Edit C:\Users\hp\slack-connect-app\backend\.env
+□ 10. Replace demo values with real credentials
+□ 11. Save file
+□ 12. Go to "Install App" → "Install to Workspace"
+□ 13. Click "Allow"
+
+🔧 FILE TO EDIT:
+Location: C:\Users\hp\slack-connect-app\backend\.env
+
+REPLACE THESE LINES:
+SLACK_CLIENT_ID=1234567890.1234567890123
+SLACK_CLIENT_SECRET=demo_secret_replace_with_real_credentials
+
+WITH YOUR REAL VALUES:
+SLACK_CLIENT_ID=your_copied_client_id
+SLACK_CLIENT_SECRET=your_copied_client_secret
+
+🧪 VERIFY SETUP:
+Run: cd C:\Users\hp\slack-connect-app\backend
+Run: node verify-credentials.js
+
+✅ SUCCESS INDICATORS:
+- "Client ID: Looks valid"
+- "Client Secret: Looks valid"
+- "All credentials appear to be properly configured!"
+
+🚀 AFTER SETUP:
+1. Start backend: node server.js
+2. Start frontend: npm start (in frontend folder)
+3. Visit: http://localhost:3001
+4. Click "Connect to Slack"
+5. Test OAuth flow
+
+📞 NEED HELP?
+- Slack API: https://api.slack.com/apps
+- Your app dashboard: Find your app in the list
+- Credentials: Basic Information → App Credentials
